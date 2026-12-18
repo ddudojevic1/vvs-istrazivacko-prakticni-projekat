@@ -1,0 +1,1075 @@
+{
+	"id": "97d15d2a-e602-48b0-8c08-8f8d25c8e840",
+	"name": "TotalShiftLeft - AI testovi (19 TC)",
+	"timestamp": "2026-12-16T14:21:18.298Z",
+	"collection_id": "60211914-cab5c1d3-f665-4c00-ac11-ba7eba8c6fd3",
+	"folder_id": 0,
+	"environment_id": "0",
+	"totalPass": 82,
+	"delay": 0,
+	"persist": true,
+	"status": "finished",
+	"startedAt": "2026-12-16T14:21:15.233Z",
+	"totalFail": 6,
+	"results": [
+		{
+			"id": "d170527c-f004-4711-b581-88b4ab70f6e1",
+			"name": "TC-01 - Validni podaci",
+			"url": "https://demo.totalshiftleft.ai/api/v1/users",
+			"time": 207,
+			"responseCode": {
+				"code": 201,
+				"name": "Created"
+			},
+			"tests": {
+				"HTTP 201": true,
+				"Odgovor je JSON": true,
+				"Oznaka uspjesnosti": true,
+				"Kreirani korisnik i ID": true
+			},
+			"testPassFailCounts": {
+				"HTTP 201": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Odgovor je JSON": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Oznaka uspjesnosti": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Kreirani korisnik i ID": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				207
+			],
+			"allTests": [
+				{
+					"HTTP 201": true,
+					"Odgovor je JSON": true,
+					"Oznaka uspjesnosti": true,
+					"Kreirani korisnik i ID": true
+				}
+			]
+		},
+		{
+			"id": "13c28160-e2f1-4073-9612-6e04465c28e4",
+			"name": "TC-02 - Izostavljena opcionalna polja",
+			"url": "https://demo.totalshiftleft.ai/api/v1/users",
+			"time": 65,
+			"responseCode": {
+				"code": 201,
+				"name": "Created"
+			},
+			"tests": {
+				"HTTP 201": true,
+				"Odgovor je JSON": true,
+				"Oznaka uspjesnosti": true,
+				"Kreirani korisnik i ID": true
+			},
+			"testPassFailCounts": {
+				"HTTP 201": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Odgovor je JSON": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Oznaka uspjesnosti": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Kreirani korisnik i ID": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				65
+			],
+			"allTests": [
+				{
+					"HTTP 201": true,
+					"Odgovor je JSON": true,
+					"Oznaka uspjesnosti": true,
+					"Kreirani korisnik i ID": true
+				}
+			]
+		},
+		{
+			"id": "b072e3aa-c2eb-45fe-a5cc-a5f73e25304d",
+			"name": "TC-03 - Uloga moderator",
+			"url": "https://demo.totalshiftleft.ai/api/v1/users",
+			"time": 43,
+			"responseCode": {
+				"code": 201,
+				"name": "Created"
+			},
+			"tests": {
+				"HTTP 201": true,
+				"Odgovor je JSON": true,
+				"Oznaka uspjesnosti": true,
+				"Kreirani korisnik i ID": true
+			},
+			"testPassFailCounts": {
+				"HTTP 201": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Odgovor je JSON": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Oznaka uspjesnosti": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Kreirani korisnik i ID": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				43
+			],
+			"allTests": [
+				{
+					"HTTP 201": true,
+					"Odgovor je JSON": true,
+					"Oznaka uspjesnosti": true,
+					"Kreirani korisnik i ID": true
+				}
+			]
+		},
+		{
+			"id": "5ed3455c-6d1e-4120-9159-ce13fc119d6f",
+			"name": "TC-04 - Donje granice",
+			"url": "https://demo.totalshiftleft.ai/api/v1/users",
+			"time": 26,
+			"responseCode": {
+				"code": 201,
+				"name": "Created"
+			},
+			"tests": {
+				"HTTP 201": true,
+				"Odgovor je JSON": true,
+				"Oznaka uspjesnosti": true,
+				"Kreirani korisnik i ID": true
+			},
+			"testPassFailCounts": {
+				"HTTP 201": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Odgovor je JSON": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Oznaka uspjesnosti": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Kreirani korisnik i ID": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				26
+			],
+			"allTests": [
+				{
+					"HTTP 201": true,
+					"Odgovor je JSON": true,
+					"Oznaka uspjesnosti": true,
+					"Kreirani korisnik i ID": true
+				}
+			]
+		},
+		{
+			"id": "0699f5b8-7c90-43c6-a63b-b3aad11b096e",
+			"name": "TC-05 - Gornje granice",
+			"url": "https://demo.totalshiftleft.ai/api/v1/users",
+			"time": 30,
+			"responseCode": {
+				"code": 201,
+				"name": "Created"
+			},
+			"tests": {
+				"HTTP 201": true,
+				"Odgovor je JSON": true,
+				"Oznaka uspjesnosti": true,
+				"Kreirani korisnik i ID": true
+			},
+			"testPassFailCounts": {
+				"HTTP 201": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Odgovor je JSON": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Oznaka uspjesnosti": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Kreirani korisnik i ID": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				30
+			],
+			"allTests": [
+				{
+					"HTTP 201": true,
+					"Odgovor je JSON": true,
+					"Oznaka uspjesnosti": true,
+					"Kreirani korisnik i ID": true
+				}
+			]
+		},
+		{
+			"id": "49ec09c1-552d-4e0e-8479-6a04eff93271",
+			"name": "TC-06 - Izostavljeno ime",
+			"url": "https://demo.totalshiftleft.ai/api/v1/users",
+			"time": 28,
+			"responseCode": {
+				"code": 400,
+				"name": "Bad Request"
+			},
+			"tests": {
+				"HTTP 400": true,
+				"Odgovor je JSON": true,
+				"Oznaka uspjesnosti": true,
+				"Informacija o gresci": true
+			},
+			"testPassFailCounts": {
+				"HTTP 400": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Odgovor je JSON": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Oznaka uspjesnosti": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Informacija o gresci": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				28
+			],
+			"allTests": [
+				{
+					"HTTP 400": true,
+					"Odgovor je JSON": true,
+					"Oznaka uspjesnosti": true,
+					"Informacija o gresci": true
+				}
+			]
+		},
+		{
+			"id": "57e1e732-2c32-4034-96b4-a29ebd739958",
+			"name": "TC-07 - Ime nije string",
+			"url": "https://demo.totalshiftleft.ai/api/v1/users",
+			"time": 26,
+			"responseCode": {
+				"code": 201,
+				"name": "Created"
+			},
+			"tests": {
+				"HTTP 400": false,
+				"Odgovor je JSON": true,
+				"Oznaka uspjesnosti": false,
+				"Informacija o gresci": false
+			},
+			"testPassFailCounts": {
+				"HTTP 400": {
+					"pass": 0,
+					"fail": 1
+				},
+				"Odgovor je JSON": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Oznaka uspjesnosti": {
+					"pass": 0,
+					"fail": 1
+				},
+				"Informacija o gresci": {
+					"pass": 0,
+					"fail": 1
+				}
+			},
+			"times": [
+				26
+			],
+			"allTests": [
+				{
+					"HTTP 400": false,
+					"Odgovor je JSON": true,
+					"Oznaka uspjesnosti": false,
+					"Informacija o gresci": false
+				}
+			]
+		},
+		{
+			"id": "d201f315-04f2-49b4-a2c3-0605a4aaacb4",
+			"name": "TC-08 - Prazno ime",
+			"url": "https://demo.totalshiftleft.ai/api/v1/users",
+			"time": 73,
+			"responseCode": {
+				"code": 400,
+				"name": "Bad Request"
+			},
+			"tests": {
+				"HTTP 400": true,
+				"Odgovor je JSON": true,
+				"Oznaka uspjesnosti": true,
+				"Informacija o gresci": true
+			},
+			"testPassFailCounts": {
+				"HTTP 400": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Odgovor je JSON": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Oznaka uspjesnosti": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Informacija o gresci": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				73
+			],
+			"allTests": [
+				{
+					"HTTP 400": true,
+					"Odgovor je JSON": true,
+					"Oznaka uspjesnosti": true,
+					"Informacija o gresci": true
+				}
+			]
+		},
+		{
+			"id": "e6a245fe-364f-4d65-b056-577ecfe09b22",
+			"name": "TC-09 - Ime 101 karakter",
+			"url": "https://demo.totalshiftleft.ai/api/v1/users",
+			"time": 27,
+			"responseCode": {
+				"code": 400,
+				"name": "Bad Request"
+			},
+			"tests": {
+				"HTTP 400": true,
+				"Odgovor je JSON": true,
+				"Oznaka uspjesnosti": true,
+				"Informacija o gresci": true
+			},
+			"testPassFailCounts": {
+				"HTTP 400": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Odgovor je JSON": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Oznaka uspjesnosti": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Informacija o gresci": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				27
+			],
+			"allTests": [
+				{
+					"HTTP 400": true,
+					"Odgovor je JSON": true,
+					"Oznaka uspjesnosti": true,
+					"Informacija o gresci": true
+				}
+			]
+		},
+		{
+			"id": "59c38e57-f625-4cbb-b195-b8da03ca1b29",
+			"name": "TC-10 - Izostavljen email",
+			"url": "https://demo.totalshiftleft.ai/api/v1/users",
+			"time": 54,
+			"responseCode": {
+				"code": 400,
+				"name": "Bad Request"
+			},
+			"tests": {
+				"HTTP 400": true,
+				"Odgovor je JSON": true,
+				"Oznaka uspjesnosti": true,
+				"Informacija o gresci": true
+			},
+			"testPassFailCounts": {
+				"HTTP 400": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Odgovor je JSON": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Oznaka uspjesnosti": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Informacija o gresci": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				54
+			],
+			"allTests": [
+				{
+					"HTTP 400": true,
+					"Odgovor je JSON": true,
+					"Oznaka uspjesnosti": true,
+					"Informacija o gresci": true
+				}
+			]
+		},
+		{
+			"id": "b60f90d2-2e99-45f8-a8fa-e75959090b67",
+			"name": "TC-11 - Email nije string",
+			"url": "https://demo.totalshiftleft.ai/api/v1/users",
+			"time": 53,
+			"responseCode": {
+				"code": 400,
+				"name": "Bad Request"
+			},
+			"tests": {
+				"HTTP 400": true,
+				"Odgovor je JSON": true,
+				"Oznaka uspjesnosti": true,
+				"Informacija o gresci": true
+			},
+			"testPassFailCounts": {
+				"HTTP 400": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Odgovor je JSON": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Oznaka uspjesnosti": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Informacija o gresci": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				53
+			],
+			"allTests": [
+				{
+					"HTTP 400": true,
+					"Odgovor je JSON": true,
+					"Oznaka uspjesnosti": true,
+					"Informacija o gresci": true
+				}
+			]
+		},
+		{
+			"id": "486bb7f3-8d2b-4728-95c0-7e7052173daa",
+			"name": "TC-12 - Nevalidan email format",
+			"url": "https://demo.totalshiftleft.ai/api/v1/users",
+			"time": 43,
+			"responseCode": {
+				"code": 400,
+				"name": "Bad Request"
+			},
+			"tests": {
+				"HTTP 400": true,
+				"Odgovor je JSON": true,
+				"Oznaka uspjesnosti": true,
+				"Informacija o gresci": true
+			},
+			"testPassFailCounts": {
+				"HTTP 400": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Odgovor je JSON": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Oznaka uspjesnosti": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Informacija o gresci": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				43
+			],
+			"allTests": [
+				{
+					"HTTP 400": true,
+					"Odgovor je JSON": true,
+					"Oznaka uspjesnosti": true,
+					"Informacija o gresci": true
+				}
+			]
+		},
+		{
+			"id": "e08ac0c7-a4a0-4ed3-ba90-f21c2f3d4b13",
+			"name": "TC-13 - Email 256 karaktera",
+			"url": "https://demo.totalshiftleft.ai/api/v1/users",
+			"time": 25,
+			"responseCode": {
+				"code": 400,
+				"name": "Bad Request"
+			},
+			"tests": {
+				"HTTP 400": true,
+				"Odgovor je JSON": true,
+				"Oznaka uspjesnosti": true,
+				"Informacija o gresci": true
+			},
+			"testPassFailCounts": {
+				"HTTP 400": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Odgovor je JSON": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Oznaka uspjesnosti": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Informacija o gresci": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				25
+			],
+			"allTests": [
+				{
+					"HTTP 400": true,
+					"Odgovor je JSON": true,
+					"Oznaka uspjesnosti": true,
+					"Informacija o gresci": true
+				}
+			]
+		},
+		{
+			"id": "425d733a-993c-448d-a52a-4881434a2bd7",
+			"name": "SETUP TC-14 - prvi korisnik",
+			"url": "https://demo.totalshiftleft.ai/api/v1/users",
+			"time": 41,
+			"responseCode": {
+				"code": 201,
+				"name": "Created"
+			},
+			"tests": {
+				"HTTP 201": true,
+				"Odgovor je JSON": true,
+				"Oznaka uspjesnosti": true,
+				"Kreirani korisnik i ID": true,
+				"Preduslov: ID sesije": true
+			},
+			"testPassFailCounts": {
+				"HTTP 201": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Odgovor je JSON": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Oznaka uspjesnosti": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Kreirani korisnik i ID": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Preduslov: ID sesije": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				41
+			],
+			"allTests": [
+				{
+					"HTTP 201": true,
+					"Odgovor je JSON": true,
+					"Oznaka uspjesnosti": true,
+					"Kreirani korisnik i ID": true,
+					"Preduslov: ID sesije": true
+				}
+			]
+		},
+		{
+			"id": "c7df6e2b-36ab-471e-85a8-a593bcb38062",
+			"name": "TC-14 - Postojeci email",
+			"url": "https://demo.totalshiftleft.ai/api/v1/users",
+			"time": 38,
+			"responseCode": {
+				"code": 201,
+				"name": "Created"
+			},
+			"tests": {
+				"HTTP 400": false,
+				"Odgovor je JSON": true,
+				"Oznaka uspjesnosti": false,
+				"Informacija o gresci": false,
+				"Ista sesija": true
+			},
+			"testPassFailCounts": {
+				"HTTP 400": {
+					"pass": 0,
+					"fail": 1
+				},
+				"Odgovor je JSON": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Oznaka uspjesnosti": {
+					"pass": 0,
+					"fail": 1
+				},
+				"Informacija o gresci": {
+					"pass": 0,
+					"fail": 1
+				},
+				"Ista sesija": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				38
+			],
+			"allTests": [
+				{
+					"HTTP 400": false,
+					"Odgovor je JSON": true,
+					"Oznaka uspjesnosti": false,
+					"Informacija o gresci": false,
+					"Ista sesija": true
+				}
+			]
+		},
+		{
+			"id": "3dc0583a-ef54-4f30-ac45-46bd21517992",
+			"name": "TC-15 - Decimalne godine",
+			"url": "https://demo.totalshiftleft.ai/api/v1/users",
+			"time": 37,
+			"responseCode": {
+				"code": 400,
+				"name": "Bad Request"
+			},
+			"tests": {
+				"HTTP 400": true,
+				"Odgovor je JSON": true,
+				"Oznaka uspjesnosti": true,
+				"Informacija o gresci": true
+			},
+			"testPassFailCounts": {
+				"HTTP 400": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Odgovor je JSON": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Oznaka uspjesnosti": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Informacija o gresci": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				37
+			],
+			"allTests": [
+				{
+					"HTTP 400": true,
+					"Odgovor je JSON": true,
+					"Oznaka uspjesnosti": true,
+					"Informacija o gresci": true
+				}
+			]
+		},
+		{
+			"id": "7b3c7f45-2c3d-4174-986f-669053f68194",
+			"name": "TC-16 - Godine -1",
+			"url": "https://demo.totalshiftleft.ai/api/v1/users",
+			"time": 29,
+			"responseCode": {
+				"code": 400,
+				"name": "Bad Request"
+			},
+			"tests": {
+				"HTTP 400": true,
+				"Odgovor je JSON": true,
+				"Oznaka uspjesnosti": true,
+				"Informacija o gresci": true
+			},
+			"testPassFailCounts": {
+				"HTTP 400": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Odgovor je JSON": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Oznaka uspjesnosti": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Informacija o gresci": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				29
+			],
+			"allTests": [
+				{
+					"HTTP 400": true,
+					"Odgovor je JSON": true,
+					"Oznaka uspjesnosti": true,
+					"Informacija o gresci": true
+				}
+			]
+		},
+		{
+			"id": "cf8fb2b4-6982-4195-ac08-ca4e4f7d045d",
+			"name": "TC-17 - Godine 151",
+			"url": "https://demo.totalshiftleft.ai/api/v1/users",
+			"time": 125,
+			"responseCode": {
+				"code": 400,
+				"name": "Bad Request"
+			},
+			"tests": {
+				"HTTP 400": true,
+				"Odgovor je JSON": true,
+				"Oznaka uspjesnosti": true,
+				"Informacija o gresci": true
+			},
+			"testPassFailCounts": {
+				"HTTP 400": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Odgovor je JSON": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Oznaka uspjesnosti": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Informacija o gresci": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				125
+			],
+			"allTests": [
+				{
+					"HTTP 400": true,
+					"Odgovor je JSON": true,
+					"Oznaka uspjesnosti": true,
+					"Informacija o gresci": true
+				}
+			]
+		},
+		{
+			"id": "b2a22ced-60ee-4029-be9a-9184755e15d4",
+			"name": "TC-18 - Nedozvoljena uloga",
+			"url": "https://demo.totalshiftleft.ai/api/v1/users",
+			"time": 44,
+			"responseCode": {
+				"code": 400,
+				"name": "Bad Request"
+			},
+			"tests": {
+				"HTTP 400": true,
+				"Odgovor je JSON": true,
+				"Oznaka uspjesnosti": true,
+				"Informacija o gresci": true
+			},
+			"testPassFailCounts": {
+				"HTTP 400": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Odgovor je JSON": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Oznaka uspjesnosti": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Informacija o gresci": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				44
+			],
+			"allTests": [
+				{
+					"HTTP 400": true,
+					"Odgovor je JSON": true,
+					"Oznaka uspjesnosti": true,
+					"Informacija o gresci": true
+				}
+			]
+		},
+		{
+			"id": "aa208899-58ae-487b-aa77-34b159e9d95a",
+			"name": "SETUP TC-19 - korisnik u S1",
+			"url": "https://demo.totalshiftleft.ai/api/v1/users",
+			"time": 45,
+			"responseCode": {
+				"code": 201,
+				"name": "Created"
+			},
+			"tests": {
+				"HTTP 201": true,
+				"Odgovor je JSON": true,
+				"Oznaka uspjesnosti": true,
+				"Kreirani korisnik i ID": true,
+				"Preduslov: ID sesije": true
+			},
+			"testPassFailCounts": {
+				"HTTP 201": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Odgovor je JSON": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Oznaka uspjesnosti": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Kreirani korisnik i ID": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Preduslov: ID sesije": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				45
+			],
+			"allTests": [
+				{
+					"HTTP 201": true,
+					"Odgovor je JSON": true,
+					"Oznaka uspjesnosti": true,
+					"Kreirani korisnik i ID": true,
+					"Preduslov: ID sesije": true
+				}
+			]
+		},
+		{
+			"id": "4bf828e8-f186-4dbb-a91b-3ae96275480d",
+			"name": "TC-19 - Isti email u novoj sesiji",
+			"url": "https://demo.totalshiftleft.ai/api/v1/users",
+			"time": 39,
+			"responseCode": {
+				"code": 201,
+				"name": "Created"
+			},
+			"tests": {
+				"HTTP 201": true,
+				"Odgovor je JSON": true,
+				"Oznaka uspjesnosti": true,
+				"Kreirani korisnik i ID": true,
+				"Nova sesija": true
+			},
+			"testPassFailCounts": {
+				"HTTP 201": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Odgovor je JSON": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Oznaka uspjesnosti": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Kreirani korisnik i ID": {
+					"pass": 1,
+					"fail": 0
+				},
+				"Nova sesija": {
+					"pass": 1,
+					"fail": 0
+				}
+			},
+			"times": [
+				39
+			],
+			"allTests": [
+				{
+					"HTTP 201": true,
+					"Odgovor je JSON": true,
+					"Oznaka uspjesnosti": true,
+					"Kreirani korisnik i ID": true,
+					"Nova sesija": true
+				}
+			]
+		}
+	],
+	"count": 1,
+	"totalTime": 1098,
+	"collection": {
+		"requests": [
+			{
+				"id": "d170527c-f004-4711-b581-88b4ab70f6e1",
+				"method": "POST"
+			},
+			{
+				"id": "13c28160-e2f1-4073-9612-6e04465c28e4",
+				"method": "POST"
+			},
+			{
+				"id": "b072e3aa-c2eb-45fe-a5cc-a5f73e25304d",
+				"method": "POST"
+			},
+			{
+				"id": "5ed3455c-6d1e-4120-9159-ce13fc119d6f",
+				"method": "POST"
+			},
+			{
+				"id": "0699f5b8-7c90-43c6-a63b-b3aad11b096e",
+				"method": "POST"
+			},
+			{
+				"id": "49ec09c1-552d-4e0e-8479-6a04eff93271",
+				"method": "POST"
+			},
+			{
+				"id": "57e1e732-2c32-4034-96b4-a29ebd739958",
+				"method": "POST"
+			},
+			{
+				"id": "d201f315-04f2-49b4-a2c3-0605a4aaacb4",
+				"method": "POST"
+			},
+			{
+				"id": "e6a245fe-364f-4d65-b056-577ecfe09b22",
+				"method": "POST"
+			},
+			{
+				"id": "59c38e57-f625-4cbb-b195-b8da03ca1b29",
+				"method": "POST"
+			},
+			{
+				"id": "b60f90d2-2e99-45f8-a8fa-e75959090b67",
+				"method": "POST"
+			},
+			{
+				"id": "486bb7f3-8d2b-4728-95c0-7e7052173daa",
+				"method": "POST"
+			},
+			{
+				"id": "e08ac0c7-a4a0-4ed3-ba90-f21c2f3d4b13",
+				"method": "POST"
+			},
+			{
+				"id": "425d733a-993c-448d-a52a-4881434a2bd7",
+				"method": "POST"
+			},
+			{
+				"id": "c7df6e2b-36ab-471e-85a8-a593bcb38062",
+				"method": "POST"
+			},
+			{
+				"id": "3dc0583a-ef54-4f30-ac45-46bd21517992",
+				"method": "POST"
+			},
+			{
+				"id": "7b3c7f45-2c3d-4174-986f-669053f68194",
+				"method": "POST"
+			},
+			{
+				"id": "cf8fb2b4-6982-4195-ac08-ca4e4f7d045d",
+				"method": "POST"
+			},
+			{
+				"id": "b2a22ced-60ee-4029-be9a-9184755e15d4",
+				"method": "POST"
+			},
+			{
+				"id": "aa208899-58ae-487b-aa77-34b159e9d95a",
+				"method": "POST"
+			},
+			{
+				"id": "4bf828e8-f186-4dbb-a91b-3ae96275480d",
+				"method": "POST"
+			}
+		]
+	}
+}

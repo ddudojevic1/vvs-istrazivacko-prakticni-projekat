@@ -1,0 +1,805 @@
+{
+  "info": {
+    "name": "TotalShiftLeft - 12 testnih slucajeva",
+    "description": "12 testova iz TotalShiftLeft_12_testnih_slucajeva.xlsx. SETUP TC06 je preduslov, ne broji se kao zaseban test. Svaki test koristi novu sesiju osim TC06. Negativni testovi provjeravaju odgovor, a ne direktno stanje baze.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://demo.totalshiftleft.ai",
+      "type": "string"
+    },
+    {
+      "key": "duplicateSessionId",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "TC01 - Kreiranje korisnika sa validnim podacima",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const expectedStatus = 201;",
+              "let body = null;",
+              "try { body = pm.response.json(); } catch (e) {}",
+              "pm.test(\"TC01 - HTTP \" + expectedStatus, function () {",
+              "    pm.response.to.have.status(expectedStatus);",
+              "});",
+              "pm.test(\"TC01 - JSON odgovor\", function () {",
+              "    pm.expect(body).to.be.an(\"object\");",
+              "});",
+              "pm.test(\"TC01 - success = true\", function () {",
+              "    pm.expect(body && body.success).to.eql(true);",
+              "});",
+              "pm.test(\"TC01 - vracen ID korisnika\", function () {",
+              "    pm.expect(body && body.data && body.data.id).to.be.a(\"string\").and.not.empty;",
+              "});",
+              "const ok = pm.response.code === expectedStatus && body && body.success === true && body.data && typeof body.data.id === \"string\" && body.data.id.length > 0;",
+              "console.log(\"TC01\", {expected: expectedStatus, actual: pm.response.code,",
+              "    status: ok ? \"PASS\" : \"FAIL\", response: pm.response.text(),",
+              "    requestId: pm.response.headers.get(\"x-request-id\")});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "x-session-id",
+            "value": "new"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Ana\",\n  \"email\": \"vvs-tc01@example.com\",\n  \"age\": 25,\n  \"role\": \"user\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/api/v1/users",
+        "description": "API dostupan; nova sesija (x-session-id: new).\n201 Created; korisnik kreiran, success=true, vraćen ID."
+      },
+      "response": []
+    },
+    {
+      "name": "TC02 - Izostavljena opcionalna polja",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const expectedStatus = 201;",
+              "let body = null;",
+              "try { body = pm.response.json(); } catch (e) {}",
+              "pm.test(\"TC02 - HTTP \" + expectedStatus, function () {",
+              "    pm.response.to.have.status(expectedStatus);",
+              "});",
+              "pm.test(\"TC02 - JSON odgovor\", function () {",
+              "    pm.expect(body).to.be.an(\"object\");",
+              "});",
+              "pm.test(\"TC02 - success = true\", function () {",
+              "    pm.expect(body && body.success).to.eql(true);",
+              "});",
+              "pm.test(\"TC02 - vracen ID korisnika\", function () {",
+              "    pm.expect(body && body.data && body.data.id).to.be.a(\"string\").and.not.empty;",
+              "});",
+              "pm.test(\"TC02 - podrazumijevana uloga user\", function () {",
+              "    pm.expect(body && body.data && body.data.role).to.eql(\"user\");",
+              "});",
+              "const ok = pm.response.code === expectedStatus && body && body.success === true && body.data && typeof body.data.id === \"string\" && body.data.id.length > 0 && body.data.role === \"user\";",
+              "console.log(\"TC02\", {expected: expectedStatus, actual: pm.response.code,",
+              "    status: ok ? \"PASS\" : \"FAIL\", response: pm.response.text(),",
+              "    requestId: pm.response.headers.get(\"x-request-id\")});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "x-session-id",
+            "value": "new"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Ana\",\n  \"email\": \"vvs-tc02@example.com\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/api/v1/users",
+        "description": "API dostupan; nova sesija (x-session-id: new).\n201 Created; korisnik kreiran, success=true, vraćen ID. Uloga je user."
+      },
+      "response": []
+    },
+    {
+      "name": "TC03 - Prazno ime (0 karaktera)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const expectedStatus = 400;",
+              "let body = null;",
+              "try { body = pm.response.json(); } catch (e) {}",
+              "pm.test(\"TC03 - HTTP \" + expectedStatus, function () {",
+              "    pm.response.to.have.status(expectedStatus);",
+              "});",
+              "pm.test(\"TC03 - JSON odgovor\", function () {",
+              "    pm.expect(body).to.be.an(\"object\");",
+              "});",
+              "pm.test(\"TC03 - success = false\", function () {",
+              "    pm.expect(body && body.success).to.eql(false);",
+              "});",
+              "const ok = pm.response.code === expectedStatus && body && body.success === false;",
+              "console.log(\"TC03\", {expected: expectedStatus, actual: pm.response.code,",
+              "    status: ok ? \"PASS\" : \"FAIL\", response: pm.response.text(),",
+              "    requestId: pm.response.headers.get(\"x-request-id\")});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "x-session-id",
+            "value": "new"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"\",\n  \"email\": \"vvs-tc05@example.com\",\n  \"age\": 25,\n  \"role\": \"user\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/api/v1/users",
+        "description": "API dostupan; nova sesija (x-session-id: new).\n400 Bad Request; success=false; korisnik nije kreiran."
+      },
+      "response": []
+    },
+    {
+      "name": "TC04 - Email bez znaka @",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const expectedStatus = 400;",
+              "let body = null;",
+              "try { body = pm.response.json(); } catch (e) {}",
+              "pm.test(\"TC04 - HTTP \" + expectedStatus, function () {",
+              "    pm.response.to.have.status(expectedStatus);",
+              "});",
+              "pm.test(\"TC04 - JSON odgovor\", function () {",
+              "    pm.expect(body).to.be.an(\"object\");",
+              "});",
+              "pm.test(\"TC04 - success = false\", function () {",
+              "    pm.expect(body && body.success).to.eql(false);",
+              "});",
+              "const ok = pm.response.code === expectedStatus && body && body.success === false;",
+              "console.log(\"TC04\", {expected: expectedStatus, actual: pm.response.code,",
+              "    status: ok ? \"PASS\" : \"FAIL\", response: pm.response.text(),",
+              "    requestId: pm.response.headers.get(\"x-request-id\")});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "x-session-id",
+            "value": "new"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Ana\",\n  \"email\": \"testexample.com\",\n  \"age\": 25,\n  \"role\": \"user\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/api/v1/users",
+        "description": "API dostupan; nova sesija (x-session-id: new).\n400 Bad Request; success=false; korisnik nije kreiran."
+      },
+      "response": []
+    },
+    {
+      "name": "TC05 - Email dužine 256 karaktera",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const expectedStatus = 400;",
+              "let body = null;",
+              "try { body = pm.response.json(); } catch (e) {}",
+              "pm.test(\"TC05 - HTTP \" + expectedStatus, function () {",
+              "    pm.response.to.have.status(expectedStatus);",
+              "});",
+              "pm.test(\"TC05 - JSON odgovor\", function () {",
+              "    pm.expect(body).to.be.an(\"object\");",
+              "});",
+              "pm.test(\"TC05 - success = false\", function () {",
+              "    pm.expect(body && body.success).to.eql(false);",
+              "});",
+              "const ok = pm.response.code === expectedStatus && body && body.success === false;",
+              "console.log(\"TC05\", {expected: expectedStatus, actual: pm.response.code,",
+              "    status: ok ? \"PASS\" : \"FAIL\", response: pm.response.text(),",
+              "    requestId: pm.response.headers.get(\"x-request-id\")});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "x-session-id",
+            "value": "new"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Ana\",\n  \"email\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.ddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd.com\",\n  \"age\": 25,\n  \"role\": \"user\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/api/v1/users",
+        "description": "API dostupan; nova sesija (x-session-id: new).\n400 Bad Request; success=false; korisnik nije kreiran."
+      },
+      "response": []
+    },
+    {
+      "name": "SETUP TC06 - kreiranje postojeceg emaila",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.collectionVariables.unset(\"duplicateSessionId\");"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const sid = pm.response.headers.get(\"x-session-id\");",
+              "let body = null;",
+              "try { body = pm.response.json(); } catch (e) {}",
+              "const ready = pm.response.code === 201 && body && body.success === true && body.data && body.data.id && sid && sid !== \"new\";",
+              "pm.test(\"SETUP - korisnik kreiran i sesija sacuvana\", function () {",
+              "    pm.expect(Boolean(ready)).to.eql(true);",
+              "});",
+              "if (ready) pm.collectionVariables.set(\"duplicateSessionId\", sid);",
+              "else console.error(\"SETUP nije uspio; TC06 nije spreman za izvrsavanje.\", pm.response.code, pm.response.text());"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "x-session-id",
+            "value": "new"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Ana\",\n  \"email\": \"vvs-duplikat@example.com\",\n  \"age\": 25,\n  \"role\": \"user\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/api/v1/users",
+        "description": "Preduslov za TC06. Nije zaseban testni slucaj u poredjenju."
+      },
+      "response": []
+    },
+    {
+      "name": "TC06 - Već postojeći email",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (!pm.collectionVariables.get(\"duplicateSessionId\")) {",
+              "    console.error(\"TC06 BLOCKED - prvo pokreni SETUP TC06.\");",
+              "    pm.execution.skipRequest();",
+              "}"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const expectedStatus = 400;",
+              "let body = null;",
+              "try { body = pm.response.json(); } catch (e) {}",
+              "pm.test(\"TC06 - HTTP \" + expectedStatus, function () {",
+              "    pm.response.to.have.status(expectedStatus);",
+              "});",
+              "pm.test(\"TC06 - JSON odgovor\", function () {",
+              "    pm.expect(body).to.be.an(\"object\");",
+              "});",
+              "pm.test(\"TC06 - success = false\", function () {",
+              "    pm.expect(body && body.success).to.eql(false);",
+              "});",
+              "const ok = pm.response.code === expectedStatus && body && body.success === false;",
+              "console.log(\"TC06\", {expected: expectedStatus, actual: pm.response.code,",
+              "    status: ok ? \"PASS\" : \"FAIL\", response: pm.response.text(),",
+              "    requestId: pm.response.headers.get(\"x-request-id\")});",
+              "pm.collectionVariables.unset(\"duplicateSessionId\");"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "x-session-id",
+            "value": "{{duplicateSessionId}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Ana\",\n  \"email\": \"vvs-duplikat@example.com\",\n  \"age\": 25,\n  \"role\": \"user\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/api/v1/users",
+        "description": "API dostupan; prethodno kreirati korisnika s istim emailom u novoj sesiji, sačuvati x-session-id i koristiti isti ID pri testu.\n400 Bad Request; success=false; korisnik nije kreiran."
+      },
+      "response": []
+    },
+    {
+      "name": "TC07 - Godine ispod donje granice (-1)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const expectedStatus = 400;",
+              "let body = null;",
+              "try { body = pm.response.json(); } catch (e) {}",
+              "pm.test(\"TC07 - HTTP \" + expectedStatus, function () {",
+              "    pm.response.to.have.status(expectedStatus);",
+              "});",
+              "pm.test(\"TC07 - JSON odgovor\", function () {",
+              "    pm.expect(body).to.be.an(\"object\");",
+              "});",
+              "pm.test(\"TC07 - success = false\", function () {",
+              "    pm.expect(body && body.success).to.eql(false);",
+              "});",
+              "const ok = pm.response.code === expectedStatus && body && body.success === false;",
+              "console.log(\"TC07\", {expected: expectedStatus, actual: pm.response.code,",
+              "    status: ok ? \"PASS\" : \"FAIL\", response: pm.response.text(),",
+              "    requestId: pm.response.headers.get(\"x-request-id\")});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "x-session-id",
+            "value": "new"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Ana\",\n  \"email\": \"vvs-tc12@example.com\",\n  \"age\": -1,\n  \"role\": \"user\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/api/v1/users",
+        "description": "API dostupan; nova sesija (x-session-id: new).\n400 Bad Request; success=false; korisnik nije kreiran."
+      },
+      "response": []
+    },
+    {
+      "name": "TC08 - Nedozvoljena uloga",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const expectedStatus = 400;",
+              "let body = null;",
+              "try { body = pm.response.json(); } catch (e) {}",
+              "pm.test(\"TC08 - HTTP \" + expectedStatus, function () {",
+              "    pm.response.to.have.status(expectedStatus);",
+              "});",
+              "pm.test(\"TC08 - JSON odgovor\", function () {",
+              "    pm.expect(body).to.be.an(\"object\");",
+              "});",
+              "pm.test(\"TC08 - success = false\", function () {",
+              "    pm.expect(body && body.success).to.eql(false);",
+              "});",
+              "const ok = pm.response.code === expectedStatus && body && body.success === false;",
+              "console.log(\"TC08\", {expected: expectedStatus, actual: pm.response.code,",
+              "    status: ok ? \"PASS\" : \"FAIL\", response: pm.response.text(),",
+              "    requestId: pm.response.headers.get(\"x-request-id\")});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "x-session-id",
+            "value": "new"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Ana\",\n  \"email\": \"vvs-tc14@example.com\",\n  \"age\": 25,\n  \"role\": \"guest\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/api/v1/users",
+        "description": "API dostupan; nova sesija (x-session-id: new).\n400 Bad Request; success=false; korisnik nije kreiran."
+      },
+      "response": []
+    },
+    {
+      "name": "TC09 - Ime iznad gornje granice (101 znak)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const expectedStatus = 400;",
+              "let body = null;",
+              "try { body = pm.response.json(); } catch (e) {}",
+              "pm.test(\"TC09 - HTTP \" + expectedStatus, function () {",
+              "    pm.response.to.have.status(expectedStatus);",
+              "});",
+              "pm.test(\"TC09 - JSON odgovor\", function () {",
+              "    pm.expect(body).to.be.an(\"object\");",
+              "});",
+              "pm.test(\"TC09 - success = false\", function () {",
+              "    pm.expect(body && body.success).to.eql(false);",
+              "});",
+              "const ok = pm.response.code === expectedStatus && body && body.success === false;",
+              "console.log(\"TC09\", {expected: expectedStatus, actual: pm.response.code,",
+              "    status: ok ? \"PASS\" : \"FAIL\", response: pm.response.text(),",
+              "    requestId: pm.response.headers.get(\"x-request-id\")});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "x-session-id",
+            "value": "new"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\n  \"email\": \"vvs-tc15@example.com\",\n  \"age\": 25,\n  \"role\": \"user\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/api/v1/users",
+        "description": "API dostupan; nova sesija (x-session-id: new).\n400 Bad Request; success=false; korisnik nije kreiran."
+      },
+      "response": []
+    },
+    {
+      "name": "TC10 - Godine iznad gornje granice (151)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const expectedStatus = 400;",
+              "let body = null;",
+              "try { body = pm.response.json(); } catch (e) {}",
+              "pm.test(\"TC10 - HTTP \" + expectedStatus, function () {",
+              "    pm.response.to.have.status(expectedStatus);",
+              "});",
+              "pm.test(\"TC10 - JSON odgovor\", function () {",
+              "    pm.expect(body).to.be.an(\"object\");",
+              "});",
+              "pm.test(\"TC10 - success = false\", function () {",
+              "    pm.expect(body && body.success).to.eql(false);",
+              "});",
+              "const ok = pm.response.code === expectedStatus && body && body.success === false;",
+              "console.log(\"TC10\", {expected: expectedStatus, actual: pm.response.code,",
+              "    status: ok ? \"PASS\" : \"FAIL\", response: pm.response.text(),",
+              "    requestId: pm.response.headers.get(\"x-request-id\")});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "x-session-id",
+            "value": "new"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Ana\",\n  \"email\": \"vvs-tc16@example.com\",\n  \"age\": 151,\n  \"role\": \"user\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/api/v1/users",
+        "description": "API dostupan; nova sesija (x-session-id: new).\n400 Bad Request; success=false; korisnik nije kreiran."
+      },
+      "response": []
+    },
+    {
+      "name": "TC11 - Ime 1 znak; godine 0; email 254 znaka",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const expectedStatus = 201;",
+              "let body = null;",
+              "try { body = pm.response.json(); } catch (e) {}",
+              "pm.test(\"TC11 - HTTP \" + expectedStatus, function () {",
+              "    pm.response.to.have.status(expectedStatus);",
+              "});",
+              "pm.test(\"TC11 - JSON odgovor\", function () {",
+              "    pm.expect(body).to.be.an(\"object\");",
+              "});",
+              "pm.test(\"TC11 - success = true\", function () {",
+              "    pm.expect(body && body.success).to.eql(true);",
+              "});",
+              "pm.test(\"TC11 - vracen ID korisnika\", function () {",
+              "    pm.expect(body && body.data && body.data.id).to.be.a(\"string\").and.not.empty;",
+              "});",
+              "const ok = pm.response.code === expectedStatus && body && body.success === true && body.data && typeof body.data.id === \"string\" && body.data.id.length > 0;",
+              "console.log(\"TC11\", {expected: expectedStatus, actual: pm.response.code,",
+              "    status: ok ? \"PASS\" : \"FAIL\", response: pm.response.text(),",
+              "    requestId: pm.response.headers.get(\"x-request-id\")});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "x-session-id",
+            "value": "new"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"A\",\n  \"email\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.ddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd.com\",\n  \"age\": 0,\n  \"role\": \"admin\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/api/v1/users",
+        "description": "API dostupan; nova sesija (x-session-id: new).\n201 Created; korisnik kreiran, success=true, vraćen ID."
+      },
+      "response": []
+    },
+    {
+      "name": "TC12 - Ime 100 znakova; godine 150",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const expectedStatus = 201;",
+              "let body = null;",
+              "try { body = pm.response.json(); } catch (e) {}",
+              "pm.test(\"TC12 - HTTP \" + expectedStatus, function () {",
+              "    pm.response.to.have.status(expectedStatus);",
+              "});",
+              "pm.test(\"TC12 - JSON odgovor\", function () {",
+              "    pm.expect(body).to.be.an(\"object\");",
+              "});",
+              "pm.test(\"TC12 - success = true\", function () {",
+              "    pm.expect(body && body.success).to.eql(true);",
+              "});",
+              "pm.test(\"TC12 - vracen ID korisnika\", function () {",
+              "    pm.expect(body && body.data && body.data.id).to.be.a(\"string\").and.not.empty;",
+              "});",
+              "const ok = pm.response.code === expectedStatus && body && body.success === true && body.data && typeof body.data.id === \"string\" && body.data.id.length > 0;",
+              "console.log(\"TC12\", {expected: expectedStatus, actual: pm.response.code,",
+              "    status: ok ? \"PASS\" : \"FAIL\", response: pm.response.text(),",
+              "    requestId: pm.response.headers.get(\"x-request-id\")});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "x-session-id",
+            "value": "new"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\n  \"email\": \"vvs-tc20@example.com\",\n  \"age\": 150,\n  \"role\": \"user\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/api/v1/users",
+        "description": "API dostupan; nova sesija (x-session-id: new).\n201 Created; korisnik kreiran, success=true, vraćen ID."
+      },
+      "response": []
+    }
+  ]
+}

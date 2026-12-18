@@ -1,0 +1,1394 @@
+{
+  "info": {
+    "name": "TotalShiftLeft - AI testovi (19 TC)",
+    "description": "19 testova iz AITestniSlucajevi.xlsx. 21 zahtjev sa 2 pripremna. Svaki nezavisni test koristi novu sesiju; TC-14 koristi istu sesiju kao priprema, TC-19 novu sesiju umjesto cekanja. Ocekivani statusi nisu mijenjani.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "TC-01 - Validni podaci",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", function () {",
+              "    pm.response.to.have.status(201);",
+              "});",
+              "let result;",
+              "pm.test(\"Odgovor je JSON\", function () {",
+              "    result = pm.response.json();",
+              "    pm.expect(result).to.be.an(\"object\");",
+              "});",
+              "pm.test(\"Oznaka uspjesnosti\", function () {",
+              "    pm.expect(result.success).to.eql(true);",
+              "});",
+              "pm.test(\"Kreirani korisnik i ID\", function () {",
+              "    pm.expect(result.data).to.be.an(\"object\");",
+              "    pm.expect(result.data.id).to.be.a(\"string\").and.not.empty;",
+              "    const sent = JSON.parse(pm.request.body.raw);",
+              "    [\"name\", \"email\", \"age\"].forEach(function (key) {",
+              "        if (Object.prototype.hasOwnProperty.call(sent, key)) {",
+              "            pm.expect(result.data[key], key).to.eql(sent[key]);",
+              "        }",
+              "    });",
+              "    pm.expect(result.data.role).to.eql(sent.role || \"user\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disableCookies": true
+      },
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "x-session-id",
+            "value": "new"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Ana Kovač\",\n  \"email\": \"ana.k@example.com\",\n  \"age\": 28,\n  \"role\": \"admin\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "https://demo.totalshiftleft.ai/api/v1/users",
+        "description": "FZ01–FZ14 | Pozitivni\nPreduslov: Aktivna sesija; ana.k@example.com nije korištena u sesiji.\nKoraci: 1. Pošalji POST https://demo.totalshiftleft.ai/api/v1/users sa Content-Type: application/json i tijelom zahtjeva.\nOcekivano: HTTP 201 Created; odgovor sadrži oznaku uspješnosti, jedinstveni identifikator i podatke kreiranog korisnika (name, email, age, role)."
+      },
+      "response": []
+    },
+    {
+      "name": "TC-02 - Izostavljena opcionalna polja",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", function () {",
+              "    pm.response.to.have.status(201);",
+              "});",
+              "let result;",
+              "pm.test(\"Odgovor je JSON\", function () {",
+              "    result = pm.response.json();",
+              "    pm.expect(result).to.be.an(\"object\");",
+              "});",
+              "pm.test(\"Oznaka uspjesnosti\", function () {",
+              "    pm.expect(result.success).to.eql(true);",
+              "});",
+              "pm.test(\"Kreirani korisnik i ID\", function () {",
+              "    pm.expect(result.data).to.be.an(\"object\");",
+              "    pm.expect(result.data.id).to.be.a(\"string\").and.not.empty;",
+              "    const sent = JSON.parse(pm.request.body.raw);",
+              "    [\"name\", \"email\", \"age\"].forEach(function (key) {",
+              "        if (Object.prototype.hasOwnProperty.call(sent, key)) {",
+              "            pm.expect(result.data[key], key).to.eql(sent[key]);",
+              "        }",
+              "    });",
+              "    pm.expect(result.data.role).to.eql(sent.role || \"user\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disableCookies": true
+      },
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "x-session-id",
+            "value": "new"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Marko Perić\",\n  \"email\": \"marko.p@example.com\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "https://demo.totalshiftleft.ai/api/v1/users",
+        "description": "FZ09, FZ12, FZ14 | Pozitivni\nPreduslov: Aktivna sesija; marko.p@example.com nije korištena u sesiji.\nKoraci: 1. Pošalji POST zahtjev bez opcionih polja age i role.\nOcekivano: HTTP 201 Created; korisnik je kreiran i role ima podrazumijevanu vrijednost user."
+      },
+      "response": []
+    },
+    {
+      "name": "TC-03 - Uloga moderator",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", function () {",
+              "    pm.response.to.have.status(201);",
+              "});",
+              "let result;",
+              "pm.test(\"Odgovor je JSON\", function () {",
+              "    result = pm.response.json();",
+              "    pm.expect(result).to.be.an(\"object\");",
+              "});",
+              "pm.test(\"Oznaka uspjesnosti\", function () {",
+              "    pm.expect(result.success).to.eql(true);",
+              "});",
+              "pm.test(\"Kreirani korisnik i ID\", function () {",
+              "    pm.expect(result.data).to.be.an(\"object\");",
+              "    pm.expect(result.data.id).to.be.a(\"string\").and.not.empty;",
+              "    const sent = JSON.parse(pm.request.body.raw);",
+              "    [\"name\", \"email\", \"age\"].forEach(function (key) {",
+              "        if (Object.prototype.hasOwnProperty.call(sent, key)) {",
+              "            pm.expect(result.data[key], key).to.eql(sent[key]);",
+              "        }",
+              "    });",
+              "    pm.expect(result.data.role).to.eql(sent.role || \"user\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disableCookies": true
+      },
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "x-session-id",
+            "value": "new"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Moderator Test\",\n  \"email\": \"role.mod@example.com\",\n  \"role\": \"moderator\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "https://demo.totalshiftleft.ai/api/v1/users",
+        "description": "FZ13 | Pozitivni\nPreduslov: Aktivna sesija; role.mod@example.com nije korištena u sesiji.\nKoraci: 1. Pošalji POST zahtjev sa role: \"moderator\".\nOcekivano: HTTP 201 Created; kreirani korisnik ima role postavljenu na moderator."
+      },
+      "response": []
+    },
+    {
+      "name": "TC-04 - Donje granice",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", function () {",
+              "    pm.response.to.have.status(201);",
+              "});",
+              "let result;",
+              "pm.test(\"Odgovor je JSON\", function () {",
+              "    result = pm.response.json();",
+              "    pm.expect(result).to.be.an(\"object\");",
+              "});",
+              "pm.test(\"Oznaka uspjesnosti\", function () {",
+              "    pm.expect(result.success).to.eql(true);",
+              "});",
+              "pm.test(\"Kreirani korisnik i ID\", function () {",
+              "    pm.expect(result.data).to.be.an(\"object\");",
+              "    pm.expect(result.data.id).to.be.a(\"string\").and.not.empty;",
+              "    const sent = JSON.parse(pm.request.body.raw);",
+              "    [\"name\", \"email\", \"age\"].forEach(function (key) {",
+              "        if (Object.prototype.hasOwnProperty.call(sent, key)) {",
+              "            pm.expect(result.data[key], key).to.eql(sent[key]);",
+              "        }",
+              "    });",
+              "    pm.expect(result.data.role).to.eql(sent.role || \"user\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disableCookies": true
+      },
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "x-session-id",
+            "value": "new"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"A\",\n  \"email\": \"granica.min@example.com\",\n  \"age\": 0,\n  \"role\": \"user\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "https://demo.totalshiftleft.ai/api/v1/users",
+        "description": "FZ03, FZ11 | Granični (Pozitivni)\nPreduslov: Aktivna sesija; donje granice name (1 karakter) i age (0).\nKoraci: 1. Pošalji POST zahtjev sa donjim graničnim vrijednostima za name i age.\nOcekivano: HTTP 201 Created; korisnik je uspješno kreiran."
+      },
+      "response": []
+    },
+    {
+      "name": "TC-05 - Gornje granice",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", function () {",
+              "    pm.response.to.have.status(201);",
+              "});",
+              "let result;",
+              "pm.test(\"Odgovor je JSON\", function () {",
+              "    result = pm.response.json();",
+              "    pm.expect(result).to.be.an(\"object\");",
+              "});",
+              "pm.test(\"Oznaka uspjesnosti\", function () {",
+              "    pm.expect(result.success).to.eql(true);",
+              "});",
+              "pm.test(\"Kreirani korisnik i ID\", function () {",
+              "    pm.expect(result.data).to.be.an(\"object\");",
+              "    pm.expect(result.data.id).to.be.a(\"string\").and.not.empty;",
+              "    const sent = JSON.parse(pm.request.body.raw);",
+              "    [\"name\", \"email\", \"age\"].forEach(function (key) {",
+              "        if (Object.prototype.hasOwnProperty.call(sent, key)) {",
+              "            pm.expect(result.data[key], key).to.eql(sent[key]);",
+              "        }",
+              "    });",
+              "    pm.expect(result.data.role).to.eql(sent.role || \"user\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disableCookies": true
+      },
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "x-session-id",
+            "value": "new"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\",\n  \"email\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.ddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd.com\",\n  \"age\": 150\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "https://demo.totalshiftleft.ai/api/v1/users",
+        "description": "FZ03, FZ07, FZ11 | Granični (Pozitivni)\nPreduslov: Aktivna sesija; name tačno 100 karaktera, email tačno 255 karaktera, age 150.\nKoraci: 1. Pošalji POST zahtjev sa maksimalnim dozvoljenim dužinama i age: 150.\nOcekivano: HTTP 201 Created; korisnik je uspješno kreiran."
+      },
+      "response": []
+    },
+    {
+      "name": "TC-06 - Izostavljeno ime",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", function () {",
+              "    pm.response.to.have.status(400);",
+              "});",
+              "let result;",
+              "pm.test(\"Odgovor je JSON\", function () {",
+              "    result = pm.response.json();",
+              "    pm.expect(result).to.be.an(\"object\");",
+              "});",
+              "pm.test(\"Oznaka uspjesnosti\", function () {",
+              "    pm.expect(result.success).to.eql(false);",
+              "});",
+              "pm.test(\"Informacija o gresci\", function () {",
+              "    pm.expect(result.message).to.be.a(\"string\").and.not.empty;",
+              "});"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disableCookies": true
+      },
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "x-session-id",
+            "value": "new"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"bez.imena@example.com\",\n  \"age\": 25\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "https://demo.totalshiftleft.ai/api/v1/users",
+        "description": "FZ01 | Negativni\nPreduslov: Aktivna sesija.\nKoraci: 1. Pošalji POST zahtjev bez obaveznog polja name.\nOcekivano: HTTP 400 Bad Request; odgovor sadrži oznaku neuspješnosti i informaciju o grešci."
+      },
+      "response": []
+    },
+    {
+      "name": "TC-07 - Ime nije string",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", function () {",
+              "    pm.response.to.have.status(400);",
+              "});",
+              "let result;",
+              "pm.test(\"Odgovor je JSON\", function () {",
+              "    result = pm.response.json();",
+              "    pm.expect(result).to.be.an(\"object\");",
+              "});",
+              "pm.test(\"Oznaka uspjesnosti\", function () {",
+              "    pm.expect(result.success).to.eql(false);",
+              "});",
+              "pm.test(\"Informacija o gresci\", function () {",
+              "    pm.expect(result.message).to.be.a(\"string\").and.not.empty;",
+              "});"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disableCookies": true
+      },
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "x-session-id",
+            "value": "new"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": 12345,\n  \"email\": \"broj.ime@example.com\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "https://demo.totalshiftleft.ai/api/v1/users",
+        "description": "FZ02 | Negativni\nPreduslov: Aktivna sesija.\nKoraci: 1. Pošalji POST zahtjev sa numeričkom vrijednošću umjesto String tipa za name.\nOcekivano: HTTP 400 Bad Request; oznaka neuspješnosti i informacija o grešci."
+      },
+      "response": []
+    },
+    {
+      "name": "TC-08 - Prazno ime",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", function () {",
+              "    pm.response.to.have.status(400);",
+              "});",
+              "let result;",
+              "pm.test(\"Odgovor je JSON\", function () {",
+              "    result = pm.response.json();",
+              "    pm.expect(result).to.be.an(\"object\");",
+              "});",
+              "pm.test(\"Oznaka uspjesnosti\", function () {",
+              "    pm.expect(result.success).to.eql(false);",
+              "});",
+              "pm.test(\"Informacija o gresci\", function () {",
+              "    pm.expect(result.message).to.be.a(\"string\").and.not.empty;",
+              "});"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disableCookies": true
+      },
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "x-session-id",
+            "value": "new"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"\",\n  \"email\": \"prazno.ime@example.com\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "https://demo.totalshiftleft.ai/api/v1/users",
+        "description": "FZ03 | Granični (Negativni)\nPreduslov: Aktivna sesija.\nKoraci: 1. Pošalji POST zahtjev sa praznim stringom (0 karaktera) u polju name.\nOcekivano: HTTP 400 Bad Request; oznaka neuspješnosti i informacija o grešci."
+      },
+      "response": []
+    },
+    {
+      "name": "TC-09 - Ime 101 karakter",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", function () {",
+              "    pm.response.to.have.status(400);",
+              "});",
+              "let result;",
+              "pm.test(\"Odgovor je JSON\", function () {",
+              "    result = pm.response.json();",
+              "    pm.expect(result).to.be.an(\"object\");",
+              "});",
+              "pm.test(\"Oznaka uspjesnosti\", function () {",
+              "    pm.expect(result.success).to.eql(false);",
+              "});",
+              "pm.test(\"Informacija o gresci\", function () {",
+              "    pm.expect(result.message).to.be.a(\"string\").and.not.empty;",
+              "});"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disableCookies": true
+      },
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "x-session-id",
+            "value": "new"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\",\n  \"email\": \"dugo.ime@example.com\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "https://demo.totalshiftleft.ai/api/v1/users",
+        "description": "FZ03 | Granični (Negativni)\nPreduslov: Aktivna sesija.\nKoraci: 1. Pošalji POST zahtjev sa poljem name dužine 101 karakter.\nOcekivano: HTTP 400 Bad Request; oznaka neuspješnosti i informacija o grešci."
+      },
+      "response": []
+    },
+    {
+      "name": "TC-10 - Izostavljen email",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", function () {",
+              "    pm.response.to.have.status(400);",
+              "});",
+              "let result;",
+              "pm.test(\"Odgovor je JSON\", function () {",
+              "    result = pm.response.json();",
+              "    pm.expect(result).to.be.an(\"object\");",
+              "});",
+              "pm.test(\"Oznaka uspjesnosti\", function () {",
+              "    pm.expect(result.success).to.eql(false);",
+              "});",
+              "pm.test(\"Informacija o gresci\", function () {",
+              "    pm.expect(result.message).to.be.a(\"string\").and.not.empty;",
+              "});"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disableCookies": true
+      },
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "x-session-id",
+            "value": "new"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Bez Emaila\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "https://demo.totalshiftleft.ai/api/v1/users",
+        "description": "FZ04 | Negativni\nPreduslov: Aktivna sesija.\nKoraci: 1. Pošalji POST zahtjev bez obaveznog polja email.\nOcekivano: HTTP 400 Bad Request; oznaka neuspješnosti i informacija o grešci."
+      },
+      "response": []
+    },
+    {
+      "name": "TC-11 - Email nije string",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", function () {",
+              "    pm.response.to.have.status(400);",
+              "});",
+              "let result;",
+              "pm.test(\"Odgovor je JSON\", function () {",
+              "    result = pm.response.json();",
+              "    pm.expect(result).to.be.an(\"object\");",
+              "});",
+              "pm.test(\"Oznaka uspjesnosti\", function () {",
+              "    pm.expect(result.success).to.eql(false);",
+              "});",
+              "pm.test(\"Informacija o gresci\", function () {",
+              "    pm.expect(result.message).to.be.a(\"string\").and.not.empty;",
+              "});"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disableCookies": true
+      },
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "x-session-id",
+            "value": "new"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Test\",\n  \"email\": 999\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "https://demo.totalshiftleft.ai/api/v1/users",
+        "description": "FZ05 | Negativni\nPreduslov: Aktivna sesija.\nKoraci: 1. Pošalji POST zahtjev sa poljem email koje nije tipa String.\nOcekivano: HTTP 400 Bad Request; oznaka neuspješnosti i informacija o grešci."
+      },
+      "response": []
+    },
+    {
+      "name": "TC-12 - Nevalidan email format",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", function () {",
+              "    pm.response.to.have.status(400);",
+              "});",
+              "let result;",
+              "pm.test(\"Odgovor je JSON\", function () {",
+              "    result = pm.response.json();",
+              "    pm.expect(result).to.be.an(\"object\");",
+              "});",
+              "pm.test(\"Oznaka uspjesnosti\", function () {",
+              "    pm.expect(result.success).to.eql(false);",
+              "});",
+              "pm.test(\"Informacija o gresci\", function () {",
+              "    pm.expect(result.message).to.be.a(\"string\").and.not.empty;",
+              "});"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disableCookies": true
+      },
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "x-session-id",
+            "value": "new"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Test\",\n  \"email\": \"nevalidan-email\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "https://demo.totalshiftleft.ai/api/v1/users",
+        "description": "FZ06 | Negativni\nPreduslov: Aktivna sesija.\nKoraci: 1. Pošalji POST zahtjev sa nevalidnim formatom polja email.\nOcekivano: HTTP 400 Bad Request; oznaka neuspješnosti i informacija o grešci."
+      },
+      "response": []
+    },
+    {
+      "name": "TC-13 - Email 256 karaktera",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", function () {",
+              "    pm.response.to.have.status(400);",
+              "});",
+              "let result;",
+              "pm.test(\"Odgovor je JSON\", function () {",
+              "    result = pm.response.json();",
+              "    pm.expect(result).to.be.an(\"object\");",
+              "});",
+              "pm.test(\"Oznaka uspjesnosti\", function () {",
+              "    pm.expect(result.success).to.eql(false);",
+              "});",
+              "pm.test(\"Informacija o gresci\", function () {",
+              "    pm.expect(result.message).to.be.a(\"string\").and.not.empty;",
+              "});"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disableCookies": true
+      },
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "x-session-id",
+            "value": "new"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Test\",\n  \"email\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc.dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd.com\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "https://demo.totalshiftleft.ai/api/v1/users",
+        "description": "FZ07 | Granični (Negativni)\nPreduslov: Aktivna sesija.\nKoraci: 1. Pošalji POST zahtjev sa poljem email dužine 256 karaktera.\nOcekivano: HTTP 400 Bad Request; oznaka neuspješnosti i informacija o grešci."
+      },
+      "response": []
+    },
+    {
+      "name": "SETUP TC-14 - prvi korisnik",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "",
+              "pm.collectionVariables.unset(\"duplicate_session\");"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", function () {",
+              "    pm.response.to.have.status(201);",
+              "});",
+              "let result;",
+              "pm.test(\"Odgovor je JSON\", function () {",
+              "    result = pm.response.json();",
+              "    pm.expect(result).to.be.an(\"object\");",
+              "});",
+              "pm.test(\"Oznaka uspjesnosti\", function () {",
+              "    pm.expect(result.success).to.eql(true);",
+              "});",
+              "pm.test(\"Kreirani korisnik i ID\", function () {",
+              "    pm.expect(result.data).to.be.an(\"object\");",
+              "    pm.expect(result.data.id).to.be.a(\"string\").and.not.empty;",
+              "    const sent = JSON.parse(pm.request.body.raw);",
+              "    [\"name\", \"email\", \"age\"].forEach(function (key) {",
+              "        if (Object.prototype.hasOwnProperty.call(sent, key)) {",
+              "            pm.expect(result.data[key], key).to.eql(sent[key]);",
+              "        }",
+              "    });",
+              "    pm.expect(result.data.role).to.eql(sent.role || \"user\");",
+              "});",
+              "const sid = pm.response.headers.get(\"x-session-id\");",
+              "pm.test(\"Preduslov: ID sesije\", function () {",
+              "    pm.expect(sid).to.be.a(\"string\").and.not.empty;",
+              "    pm.expect(sid).not.to.eql(\"new\");",
+              "});",
+              "if (pm.response.code === 201 && result && result.success === true && result.data && result.data.email === JSON.parse(pm.request.body.raw).email && sid && sid !== \"new\") {",
+              "    pm.collectionVariables.set(\"duplicate_session\", sid);",
+              "}"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disableCookies": true
+      },
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "x-session-id",
+            "value": "new"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Prvi Korisnik\",\n  \"email\": \"duplikat@example.com\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "https://demo.totalshiftleft.ai/api/v1/users",
+        "description": "Priprema duplikata u novoj sesiji."
+      },
+      "response": []
+    },
+    {
+      "name": "TC-14 - Postojeci email",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (!pm.collectionVariables.get(\"duplicate_session\")) {",
+              "    console.error(\"Preduslov nije ispunjen; pokreni pripremni zahtjev.\");",
+              "    pm.execution.skipRequest();",
+              "}"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", function () {",
+              "    pm.response.to.have.status(400);",
+              "});",
+              "let result;",
+              "pm.test(\"Odgovor je JSON\", function () {",
+              "    result = pm.response.json();",
+              "    pm.expect(result).to.be.an(\"object\");",
+              "});",
+              "pm.test(\"Oznaka uspjesnosti\", function () {",
+              "    pm.expect(result.success).to.eql(false);",
+              "});",
+              "pm.test(\"Informacija o gresci\", function () {",
+              "    pm.expect(result.message).to.be.a(\"string\").and.not.empty;",
+              "});",
+              "pm.test(\"Ista sesija\", function () {",
+              "    const sid = pm.response.headers.get(\"x-session-id\");",
+              "    pm.expect(sid).to.be.a(\"string\").and.not.empty;",
+              "    pm.expect(sid).to.eql(pm.collectionVariables.get(\"duplicate_session\"));",
+              "});",
+              "pm.collectionVariables.unset(\"duplicate_session\");"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disableCookies": true
+      },
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "x-session-id",
+            "value": "{{duplicate_session}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Drugi Korisnik\",\n  \"email\": \"duplikat@example.com\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "https://demo.totalshiftleft.ai/api/v1/users",
+        "description": "FZ08 | Negativni\nPreduslov: Aktivna sesija; korisnik sa duplikat@example.com je već kreiran u istoj sesiji.\nKoraci: 1. Kreiraj prvog korisnika sa duplikat@example.com (201).\n2. Pošalji drugi POST zahtjev sa istim email u istoj sesiji.\nOcekivano: HTTP 400 Bad Request; oznaka neuspješnosti i informacija o grešci."
+      },
+      "response": []
+    },
+    {
+      "name": "TC-15 - Decimalne godine",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", function () {",
+              "    pm.response.to.have.status(400);",
+              "});",
+              "let result;",
+              "pm.test(\"Odgovor je JSON\", function () {",
+              "    result = pm.response.json();",
+              "    pm.expect(result).to.be.an(\"object\");",
+              "});",
+              "pm.test(\"Oznaka uspjesnosti\", function () {",
+              "    pm.expect(result.success).to.eql(false);",
+              "});",
+              "pm.test(\"Informacija o gresci\", function () {",
+              "    pm.expect(result.message).to.be.a(\"string\").and.not.empty;",
+              "});"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disableCookies": true
+      },
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "x-session-id",
+            "value": "new"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Test\",\n  \"email\": \"age.float@example.com\",\n  \"age\": 25.5\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "https://demo.totalshiftleft.ai/api/v1/users",
+        "description": "FZ10 | Negativni\nPreduslov: Aktivna sesija.\nKoraci: 1. Pošalji POST zahtjev sa decimalnim brojem u polju age.\nOcekivano: HTTP 400 Bad Request; oznaka neuspješnosti i informacija o grešci."
+      },
+      "response": []
+    },
+    {
+      "name": "TC-16 - Godine -1",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", function () {",
+              "    pm.response.to.have.status(400);",
+              "});",
+              "let result;",
+              "pm.test(\"Odgovor je JSON\", function () {",
+              "    result = pm.response.json();",
+              "    pm.expect(result).to.be.an(\"object\");",
+              "});",
+              "pm.test(\"Oznaka uspjesnosti\", function () {",
+              "    pm.expect(result.success).to.eql(false);",
+              "});",
+              "pm.test(\"Informacija o gresci\", function () {",
+              "    pm.expect(result.message).to.be.a(\"string\").and.not.empty;",
+              "});"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disableCookies": true
+      },
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "x-session-id",
+            "value": "new"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Test\",\n  \"email\": \"age.neg@example.com\",\n  \"age\": -1\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "https://demo.totalshiftleft.ai/api/v1/users",
+        "description": "FZ11 | Granični (Negativni)\nPreduslov: Aktivna sesija.\nKoraci: 1. Pošalji POST zahtjev sa vrijednošću age: -1.\nOcekivano: HTTP 400 Bad Request; oznaka neuspješnosti i informacija o grešci."
+      },
+      "response": []
+    },
+    {
+      "name": "TC-17 - Godine 151",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", function () {",
+              "    pm.response.to.have.status(400);",
+              "});",
+              "let result;",
+              "pm.test(\"Odgovor je JSON\", function () {",
+              "    result = pm.response.json();",
+              "    pm.expect(result).to.be.an(\"object\");",
+              "});",
+              "pm.test(\"Oznaka uspjesnosti\", function () {",
+              "    pm.expect(result.success).to.eql(false);",
+              "});",
+              "pm.test(\"Informacija o gresci\", function () {",
+              "    pm.expect(result.message).to.be.a(\"string\").and.not.empty;",
+              "});"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disableCookies": true
+      },
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "x-session-id",
+            "value": "new"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Test\",\n  \"email\": \"age.max@example.com\",\n  \"age\": 151\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "https://demo.totalshiftleft.ai/api/v1/users",
+        "description": "FZ11 | Granični (Negativni)\nPreduslov: Aktivna sesija.\nKoraci: 1. Pošalji POST zahtjev sa vrijednošću age: 151.\nOcekivano: HTTP 400 Bad Request; oznaka neuspješnosti i informacija o grešci."
+      },
+      "response": []
+    },
+    {
+      "name": "TC-18 - Nedozvoljena uloga",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", function () {",
+              "    pm.response.to.have.status(400);",
+              "});",
+              "let result;",
+              "pm.test(\"Odgovor je JSON\", function () {",
+              "    result = pm.response.json();",
+              "    pm.expect(result).to.be.an(\"object\");",
+              "});",
+              "pm.test(\"Oznaka uspjesnosti\", function () {",
+              "    pm.expect(result.success).to.eql(false);",
+              "});",
+              "pm.test(\"Informacija o gresci\", function () {",
+              "    pm.expect(result.message).to.be.a(\"string\").and.not.empty;",
+              "});"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disableCookies": true
+      },
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "x-session-id",
+            "value": "new"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Test\",\n  \"email\": \"role.bad@example.com\",\n  \"role\": \"superuser\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "https://demo.totalshiftleft.ai/api/v1/users",
+        "description": "FZ13 | Negativni\nPreduslov: Aktivna sesija.\nKoraci: 1. Pošalji POST zahtjev sa nedozvoljenom vrijednošću role: \"superuser\".\nOcekivano: HTTP 400 Bad Request; oznaka neuspješnosti i informacija o grešci."
+      },
+      "response": []
+    },
+    {
+      "name": "SETUP TC-19 - korisnik u S1",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "",
+              "pm.collectionVariables.unset(\"old_session\");"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", function () {",
+              "    pm.response.to.have.status(201);",
+              "});",
+              "let result;",
+              "pm.test(\"Odgovor je JSON\", function () {",
+              "    result = pm.response.json();",
+              "    pm.expect(result).to.be.an(\"object\");",
+              "});",
+              "pm.test(\"Oznaka uspjesnosti\", function () {",
+              "    pm.expect(result.success).to.eql(true);",
+              "});",
+              "pm.test(\"Kreirani korisnik i ID\", function () {",
+              "    pm.expect(result.data).to.be.an(\"object\");",
+              "    pm.expect(result.data.id).to.be.a(\"string\").and.not.empty;",
+              "    const sent = JSON.parse(pm.request.body.raw);",
+              "    [\"name\", \"email\", \"age\"].forEach(function (key) {",
+              "        if (Object.prototype.hasOwnProperty.call(sent, key)) {",
+              "            pm.expect(result.data[key], key).to.eql(sent[key]);",
+              "        }",
+              "    });",
+              "    pm.expect(result.data.role).to.eql(sent.role || \"user\");",
+              "});",
+              "const sid = pm.response.headers.get(\"x-session-id\");",
+              "pm.test(\"Preduslov: ID sesije\", function () {",
+              "    pm.expect(sid).to.be.a(\"string\").and.not.empty;",
+              "    pm.expect(sid).not.to.eql(\"new\");",
+              "});",
+              "if (pm.response.code === 201 && result && result.success === true && result.data && result.data.email === JSON.parse(pm.request.body.raw).email && sid && sid !== \"new\") {",
+              "    pm.collectionVariables.set(\"old_session\", sid);",
+              "}"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disableCookies": true
+      },
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "x-session-id",
+            "value": "new"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Prvi Korisnik\",\n  \"email\": \"sesija@example.com\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "https://demo.totalshiftleft.ai/api/v1/users",
+        "description": "Priprema korisnika u S1."
+      },
+      "response": []
+    },
+    {
+      "name": "TC-19 - Isti email u novoj sesiji",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (!pm.collectionVariables.get(\"old_session\")) {",
+              "    console.error(\"Preduslov nije ispunjen; pokreni pripremni zahtjev.\");",
+              "    pm.execution.skipRequest();",
+              "}"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", function () {",
+              "    pm.response.to.have.status(201);",
+              "});",
+              "let result;",
+              "pm.test(\"Odgovor je JSON\", function () {",
+              "    result = pm.response.json();",
+              "    pm.expect(result).to.be.an(\"object\");",
+              "});",
+              "pm.test(\"Oznaka uspjesnosti\", function () {",
+              "    pm.expect(result.success).to.eql(true);",
+              "});",
+              "pm.test(\"Kreirani korisnik i ID\", function () {",
+              "    pm.expect(result.data).to.be.an(\"object\");",
+              "    pm.expect(result.data.id).to.be.a(\"string\").and.not.empty;",
+              "    const sent = JSON.parse(pm.request.body.raw);",
+              "    [\"name\", \"email\", \"age\"].forEach(function (key) {",
+              "        if (Object.prototype.hasOwnProperty.call(sent, key)) {",
+              "            pm.expect(result.data[key], key).to.eql(sent[key]);",
+              "        }",
+              "    });",
+              "    pm.expect(result.data.role).to.eql(sent.role || \"user\");",
+              "});",
+              "pm.test(\"Nova sesija\", function () {",
+              "    const sid = pm.response.headers.get(\"x-session-id\");",
+              "    pm.expect(sid).to.be.a(\"string\").and.not.empty;",
+              "    pm.expect(sid).not.to.eql(pm.collectionVariables.get(\"old_session\"));",
+              "});",
+              "pm.collectionVariables.unset(\"old_session\");"
+            ]
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disableCookies": true
+      },
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "x-session-id",
+            "value": "new"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Ponovni Korisnik\",\n  \"email\": \"sesija@example.com\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "https://demo.totalshiftleft.ai/api/v1/users",
+        "description": "FZ08, Sekcija 5 | Sesija / Pozitivni\nPreduslov: Korisnik sa sesija@example.com kreiran u sesiji S1; S1 istekla nakon > 30 min neaktivnosti.\nKoraci: 1. Kreiraj korisnika u S1.\n2. Sačekaj > 30 min neaktivnosti (ili koristi novu sesiju).\n3. Pošalji POST sa sesija@example.com.\nOcekivano: HTTP 201 Created; podaci iz istekle sesije ne blokiraju kreiranje u novoj sesiji.\nIzvedba: nova sesija (alternativa cekanju iz Excela); ne provjerava TTL."
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "duplicate_session",
+      "value": ""
+    },
+    {
+      "key": "old_session",
+      "value": ""
+    }
+  ]
+}
